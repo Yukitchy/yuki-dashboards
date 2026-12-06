@@ -2,8 +2,14 @@
 """読み物の級分けレポートを index.html（単一ファイル）に書く。data.json は analyze.py が作る。
   python3 build.py [--offline]   # 公開中かどうかは本番URLへ HEAD して決める（--offline なら原稿の draft を使う）
 """
-import json, html, re, sys, urllib.request, concurrent.futures, pathlib
+import json, html, os, re, sys, urllib.request, concurrent.futures, pathlib
 import analyze
+
+
+def _atomic_write_text(path, text, encoding="utf-8"):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding=encoding)
+    os.replace(tmp, path)
 try:
     import budoux
     PARSER = budoux.load_default_japanese_parser()
@@ -101,7 +107,7 @@ def main():
     else:
         for b in books: b["live"] = not b["draft"]
     D["n_live"] = sum(b["live"] for b in books)
-    json.dump(D, open(OUT / "data.json", "w"), ensure_ascii=False, indent=1)
+    _atomic_write_text(OUT / "data.json", json.dumps(D, ensure_ascii=False, indent=1))
 
     def title_html(b, cls=""):
         t = esc(b["title"])
@@ -175,7 +181,7 @@ def main():
     }.items():
         page = page.replace(f"@@{k}@@", v)
     page = bud(page)
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    _atomic_write_text(OUT / "index.html", page)
     print("wrote index.html", len(page), "bytes; live", n_live, "/", n_all, "counts", c)
 
 

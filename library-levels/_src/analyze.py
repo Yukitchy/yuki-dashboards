@@ -4,8 +4,14 @@
 物差し: 平均文長・文長P90・異なり漢字数・N4以上の文法の種類数 の4指標を、tadoku(start,L0..L4)の中央値に線形補間して
 L 値にし、4つの平均を N 換算（L0.5=N5 / L1.5=N4 / L3=N3 / L4=N2）。四捨五入した N が現級より難しければ up、易しければ down。
 """
-import json, pathlib, datetime
+import json, os, pathlib, datetime
 import metrics
+
+
+def _atomic_write_text(path, text, encoding="utf-8"):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding=encoding)
+    os.replace(tmp, path)
 
 HERE = pathlib.Path(__file__).parent          # _src（GitHub Pages の Jekyll は _ 始まりを配信しない）
 OUT = HERE.parent                              # 公開物（index.html / data.json）の置き場
@@ -115,7 +121,7 @@ def analyze():
         "method": {"axes": AXIS_NAME, "tadoku_medians": anchors, "tadoku_keys": LV_KEYS, "l_to_n": PTS, "ticks": ticks,
                    "tadoku_n_books": {k: T[k]["n_books"] for k in LV_KEYS}},
     }
-    (OUT / "data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    _atomic_write_text(OUT / "data.json", json.dumps(out, ensure_ascii=False, indent=1))
     return out
 
 

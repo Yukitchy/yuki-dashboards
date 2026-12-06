@@ -22,7 +22,7 @@ def book(path):
     lens = sorted(len(KANA.findall(s)) for s in sents)
     chars = sum(lens)
     kanji = C.KANJI.findall(story)
-    pol = sum(bool(C.POLITE.search(s)) for s in sents) / len(sents)
+    pol = sum(bool(C.POLITE.search(s)) for s in sents) / len(sents) if sents else 0.0
     hits = [g for g in CAT if g.get("re") and re.search(g["re"], story)]
     lv = d["level"]; li = ORDER.index(lv)
     by = {k: sum(1 for g in hits if g["level"] == k) for k in ORDER}
@@ -30,8 +30,9 @@ def book(path):
     return {
         "slug": pathlib.Path(path).stem, "title": d["title"], "titleEn": d.get("titleEn", ""), "level": lv,
         "genre": d.get("genre", ""), "draft": d.get("draft") == "true" or d.get("draft") is True,
-        "chars": chars, "sentences": len(lens), "mean": round(sum(lens) / len(lens), 2),
-        "p90": lens[min(len(lens) - 1, int(len(lens) * .9))], "kanji_ratio": round(len(kanji) / chars, 4),
+        "chars": chars, "sentences": len(lens), "mean": round(sum(lens) / len(lens), 2) if lens else 0.0,
+        "p90": lens[min(len(lens) - 1, int(len(lens) * .9))] if lens else 0,
+        "kanji_ratio": round(len(kanji) / chars, 4) if chars else 0.0,
         "kanji_types": len(set(kanji)), "polite": round(pol, 4),
         "gram_by_level": by,                                   # 本文に当たった文法の種類数（級別・全件）
         "gram_own": len(own),                                  # 自級の文法（ありふれた語を除く）の種類数 = 狙い文法の候補数
