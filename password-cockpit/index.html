@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-theme="e" data-layout="1">
+<html lang="ja" data-theme="e" data-layout="5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -77,6 +77,7 @@ h1 span{display:inline-block}
 .next-step{font-weight:700}
 .next-how{color:var(--sub);font-size:14px}
 .next-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.next-wait span{display:inline-block;max-width:100%}
 .next-wait{font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding-top:12px;line-height:1.6}
 
 /* 背景数字 */
@@ -358,7 +359,7 @@ footer p + p{margin-top:6px}
 .ring b small{font-size:8.5px;font-weight:700;margin-left:1px}
 
 /* 全幅バー（1・3・4・5案） */
-.dock.full{background:var(--bar, var(--bg));border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom)}
+.dock.full{background:var(--bar, var(--bg));border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 /* 1 標準タブ */
 .dock[data-l="1"] .dock-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:64px;padding:0 4px}
@@ -423,15 +424,17 @@ footer p + p{margin-top:6px}
 .sheet-back{position:fixed;inset:0;z-index:39;background:rgba(27,40,70,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:40;width:min(var(--max),100%);margin-inline:auto;
-  max-height:86vh;overflow:auto;overscroll-behavior:contain;
+  max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain;
   background:var(--bar-solid, var(--bg));border-radius:28px 28px 0 0;
-  padding:10px 24px calc(24px + env(safe-area-inset-bottom));
+  padding:22px 24px calc(24px + env(safe-area-inset-bottom));
   box-shadow:0 -24px 60px -30px rgba(27,40,70,.5);
   transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s;
 }
 .sheet.open{transform:none;visibility:visible}
 .sheet-back.open{opacity:1;visibility:visible}
-.sheet-grip{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:4px}
+.sheet-grip{height:0}
+.sheet-grip .icon-btn{position:absolute;top:22px;right:20px;width:40px;height:40px;font-size:18px;background:var(--bg);border-color:transparent}
+.sheet .next > .eyebrow:first-child{min-height:40px;display:flex;align-items:center;padding-right:52px}
 .sheet-grip::before{content:"";width:40px;height:5px;border-radius:999px;background:var(--line);position:absolute;left:50%;top:10px;transform:translateX(-50%)}
 .sheet .next{padding:0;border:0;box-shadow:none;background:none}
 .sheet .next-btns .btn{flex:1 1 0}
@@ -442,9 +445,7 @@ footer p + p{margin-top:6px}
   <div class="wrap">
     <div class="top-in">
       <div class="brand"><i></i>Password Cockpit</div>
-      <nav class="tabs" role="tablist" aria-label="色とフォントの案（旧A〜D）" id="tabs"></nav>
     </div>
-    <p class="theme-note" id="themeNote"></p>
   </div>
 </header>
 
@@ -516,12 +517,11 @@ footer p + p{margin-top:6px}
 
   <footer>
     <p>このページはパスワードそのものを入力・保存しません。保存しているのはチェックの状態だけで、この端末のブラウザ（localStorage）の中に残ります。</p>
-    <p>配置5案・色の5案はどれも同じチェック状態を共有しています。切り替えても進捗は変わりません。案の選択は保存せず、開き直すと「E ひと呼吸＋配置1」に戻ります。</p>
+    <p>次の一手は、画面下の真ん中の丸ボタンから開きます。</p>
   </footer>
 </main>
 
 <div class="bottom" id="bottom">
-  <div class="lsw-row"><div class="lsw" role="group" aria-label="下メニューの配置案" id="lsw"></div></div>
   <nav class="dock" id="dock" aria-label="ページ内メニュー"></nav>
 </div>
 
@@ -555,8 +555,9 @@ footer p + p{margin-top:6px}
     {id:5, name:"中央ボタン",     note:"真ん中の丸ボタンで次の一手がシートで開く。左右に一覧・未完了・手順・進捗。"}
   ];
 
-  /* 表示中の案。保存しない（開き直すと必ず E＋配置1。ハッシュ指定だけ優先） */
-  var VIEW = {theme:"e", layout:1};
+  /* 本番形は E「ひと呼吸」＋配置5「中央ボタン」で固定（2026-12-11 社長選択）。
+     THEMES・LAYOUTS と旧案のCSSは残しているが、切替UIは無く、ハッシュでも変わらない */
+  var VIEW = {theme:"e", layout:5};
 
   var GROUPS = [
     {id:"top",  no:"01", label:"最優先",       desc:"漏洩や不審なログイン通知が確認済み。ここから始めます。"},
@@ -676,13 +677,13 @@ footer p + p{margin-top:6px}
   var $ = function(id){ return document.getElementById(id); };
 
   function renderTabs(){
-    $("tabs").innerHTML = '<span class="tabs-label" aria-hidden="true">色</span>' + THEMES.map(function(t){
+    if($("tabs")) $("tabs").innerHTML = '<span class="tabs-label" aria-hidden="true">色</span>' + THEMES.map(function(t){
       var on = t.id === VIEW.theme;
       return '<button type="button" class="tab" role="tab" data-theme-id="' + t.id + '" aria-selected="' + on + '" aria-label="' + t.id.toUpperCase() + ' ' + esc(t.name) + '" title="' + t.id.toUpperCase() + ' ' + esc(t.name) + '">' + t.id.toUpperCase() + '</button>';
     }).join("");
     var cur = THEMES.filter(function(t){ return t.id === VIEW.theme; })[0];
     var lay = LAYOUTS[VIEW.layout - 1];
-    $("themeNote").innerHTML = '<b>配置' + lay.id + '「' + esc(lay.name) + '」</b> ' + esc(lay.note) +
+    if($("themeNote")) $("themeNote").innerHTML = '<b>配置' + lay.id + '「' + esc(lay.name) + '」</b> ' + esc(lay.note) +
       (VIEW.theme !== "e" ? '<br>' + esc(cur.note) : '');
     document.documentElement.setAttribute("data-theme", VIEW.theme);
     document.documentElement.setAttribute("data-layout", String(VIEW.layout));
@@ -760,7 +761,7 @@ footer p + p{margin-top:6px}
     }
     d.innerHTML = '<div class="dock-in">' + html + '</div>';
 
-    $("lsw").innerHTML = '<span class="lsw-label">配置</span>' + LAYOUTS.map(function(l){
+    if($("lsw")) $("lsw").innerHTML = '<span class="lsw-label">配置</span>' + LAYOUTS.map(function(l){
       return '<button type="button" data-layout-id="' + l.id + '" aria-pressed="' + (l.id === L) + '" aria-label="配置' + l.id + ' ' + esc(l.name) + '" title="' + esc(l.name) + '">' + l.id + '</button>';
     }).join("");
     spy(); fitBottom();
@@ -821,7 +822,7 @@ footer p + p{margin-top:6px}
     var acts = activeItems();
     var waiting = acts.filter(function(it){ return isWaiting(it) && !isDone(it); });
     var waitHtml = waiting.length ? '<p class="next-wait">後回し中：' + waiting.map(function(it){
-      return esc(it.name) + "（" + esc(waitLabel(it)) + "）";
+      return '<span>' + esc(it.name) + "（" + esc(waitLabel(it)) + "）</span>";
     }).join("／") + '</p>' : "";
 
     var n = nextAction();
@@ -992,7 +993,16 @@ footer p + p{margin-top:6px}
   });
 
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && sheetOpen()) closeSheet();
+    if(!sheetOpen()) return;
+    if(e.key === "Escape"){ closeSheet(); return; }
+    /* シートを開いている間は Tab をシートの中で回す */
+    if(e.key === "Tab"){
+      var f = $("sheet").querySelectorAll("a[href],button:not([disabled])");
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && (document.activeElement === first || document.activeElement === $("sheet"))){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
   var spyTick = false;
   window.addEventListener("scroll", function(){
@@ -1012,12 +1022,11 @@ footer p + p{margin-top:6px}
     save(); f.reset(); f.elements.g.value = g; renderAll();
   });
 
-  /* 表示の優先順: ハッシュ指定 → E＋配置1。保存された S.theme は表示に使わない（形式は変えずに残す）
-     受け付ける形: #e / #e3 / #3 / #b2 / #c-4 など */
-  var h = /^#?([a-e])?-?([1-5])?$/i.exec((location.hash || "").toLowerCase());
-  if(h){
-    if(h[1]) VIEW.theme = h[1];
-    if(h[2]) VIEW.layout = Number(h[2]);
+  /* 見比べ用だった旧ハッシュ（#e5 #a #3 #c-4 など）は表示に使わず、URLからも消す。
+     どのリンクから来ても本番形（E＋配置5）が出る。#accounts など普通のアンカーは触らない。
+     保存された S.theme も表示には使わない（形式は変えずに残す） */
+  if(/^#[a-e]?-?[1-5]?$/i.test(location.hash || "") && location.hash.length > 1 && history.replaceState){
+    history.replaceState(null, "", location.pathname + location.search);
   }
 
   /* 109シネマズの再開時刻をまたいだら表示を更新 */
