@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja" data-theme="a">
+<html lang="ja" data-theme="e" data-layout="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>パスワード対策コックピット</title>
 <meta name="description" content="重要28アカウントのパスワード変更と2段階認証を、優先順に片付けるためのチェックボード。パスワードそのものは保存しません。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#edf1f6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="パスワード対策コックピット">
 <meta property="og:description" content="重要28アカウントを、上から順に。パスワード変更と2段階認証の進捗ボード。">
@@ -36,21 +36,22 @@ button{cursor:pointer}
 
 .wrap{width:min(var(--max), calc(100% - 40px));margin-inline:auto}
 
-/* 上部バー＋案タブ */
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:16px;min-height:60px}
+/* 上部バー（旧A〜Dテーマは右上の小さな切替だけ。主役は下の配置5案） */
+.top{position:relative;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;font-family:var(--f-num);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .brand i{width:10px;height:10px;background:var(--accent);border-radius:var(--r-dot);display:block}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end;padding:10px 0}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.tabs-label{font-size:10px;font-weight:700;color:var(--sub);line-height:1;margin-right:4px;white-space:nowrap}
 .tab{
-  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:36px;padding:0 14px;border:1px solid var(--line-strong);background:transparent;
-  border-radius:var(--r-btn);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;padding:0;border:1px solid var(--line-strong);background:transparent;
+  border-radius:var(--r-dot);font-family:var(--f-num);font-size:11px;font-weight:700;line-height:1;color:var(--sub);
 }
-.tab b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;font-family:var(--f-num);font-size:11px;line-height:1;border:1px solid currentColor;border-radius:var(--r-dot)}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.theme-note{font-size:12px;color:var(--sub);padding:0 0 10px;line-height:1.5}
+.theme-note{font-size:12px;color:var(--sub);padding:0 0 12px;line-height:1.55}
+.theme-note b{color:var(--ink);font-weight:700}
+#top,#accounts,#guide{scroll-margin-top:16px}
 
 /* ヒーロー */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:44px 0 36px}
@@ -178,9 +179,6 @@ footer p + p{margin-top:6px}
   .hero .intro{grid-column:1/-1}
 }
 @media (max-width:640px){
-  .top-in{flex-direction:column;align-items:stretch;gap:0}
-  .brand{padding-top:12px}
-  .tabs{justify-content:flex-start}
   .addform{grid-template-columns:minmax(0,1fr)}
   .addform .btn{width:100%}
   .fact{padding-right:10px}
@@ -307,6 +305,136 @@ footer p + p{margin-top:6px}
 [data-theme="e"] .step{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px}
 [data-theme="e"] .step::before{grid-row:span 2;margin:0;font-size:22px;width:44px;height:44px;border-radius:50%;background:var(--mark);display:flex;align-items:center;justify-content:center}
 @media (min-width:900px){[data-theme="e"] .hero{grid-template-columns:minmax(0,1fr);padding:56px 0 40px}}
+/* スマホでは背景の数字を3列→3行に。3列だと「パスワー／ド」のように語の途中で折れるため */
+@media (max-width:640px){
+  [data-theme="e"] .facts{grid-template-columns:minmax(0,1fr);gap:8px}
+  [data-theme="e"] .fact,[data-theme="e"] .fact + .fact{display:grid;grid-template-columns:3.6em minmax(0,1fr);align-items:center;column-gap:14px;padding:14px 20px}
+  [data-theme="e"] .fact b{font-size:30px}
+  [data-theme="e"] .fact span{margin-top:0;font-size:13px}
+}
+[data-theme="e"]{--bar:rgba(255,255,255,.975);--bar-solid:#fff}
+
+/* ============ 下固定メニュー：配置5案（data-layout="1"〜"5"） ============ */
+/* 下の固定エリア。中身の高さはJSで測って body の下余白に足す（コンテンツが隠れない） */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none;display:grid;gap:10px}
+.lsw-row{width:min(var(--max), calc(100% - 24px));margin-inline:auto;display:flex;justify-content:flex-end}
+.lsw{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:2px;height:40px;padding:4px;
+  background:var(--bar, var(--bg));border-radius:999px;
+  box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(27,40,70,.45);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.lsw-label{display:inline-flex;align-items:center;height:32px;padding:0 6px 0 10px;font-size:11px;font-weight:700;color:var(--sub);line-height:1;white-space:nowrap}
+.lsw button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:transparent;border-radius:50%;font-family:var(--f-num);font-size:13px;font-weight:700;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}
+.lsw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+.dock{pointer-events:auto}
+.dock-in{width:min(var(--max),100%);margin-inline:auto}
+.ico{display:block;width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:currentColor;stroke:none}
+
+/* 共通：アイコン＋ラベルの縦積みボタン */
+.nv{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-width:0;height:100%;padding:0;border:0;background:transparent;color:var(--sub);
+  font-size:10.5px;font-weight:700;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+}
+.nv-ic{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:999px;transition:background-color .2s,color .2s}
+.nv[aria-current="true"]{color:var(--ink)}
+.nv[aria-current="true"] .nv-ic{background:var(--mark);color:var(--accent)}
+.nv-n{
+  position:absolute;top:-3px;left:calc(50% + 6px);display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--hot);color:var(--hot-ink);
+  font-family:var(--f-num);font-size:10px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 2px var(--bar-solid, var(--bg));
+}
+
+/* 進捗リング（数字は円の中で縦横中央） */
+.ring{position:relative;display:grid;place-items:center;flex:0 0 auto;width:var(--rs,48px);height:var(--rs,48px)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .r-bg{fill:none;stroke:var(--line);stroke-width:5}
+.ring .r-fg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .45s cubic-bezier(.2,.7,.2,1)}
+.ring b{position:relative;display:inline-flex;align-items:baseline;justify-content:center;font-family:var(--f-num);font-size:13px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ring b small{font-size:8.5px;font-weight:700;margin-left:1px}
+
+/* 全幅バー（1・3・4・5案） */
+.dock.full{background:var(--bar, var(--bg));border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom)}
+
+/* 1 標準タブ */
+.dock[data-l="1"] .dock-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:64px;padding:0 4px}
+
+/* 2 浮遊ピル */
+.dock[data-l="2"]{display:flex;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom))}
+.dock[data-l="2"] .dock-in{
+  display:flex;align-items:center;gap:2px;width:auto;margin:0;height:64px;padding:0 8px 0 8px;
+  background:var(--bar, var(--bg));border-radius:999px;
+  box-shadow:0 0 0 1px var(--line),0 18px 40px -18px rgba(27,40,70,.5);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.dock[data-l="2"] .nv{width:68px;height:52px}
+.dock[data-l="2"] .nv-ic{width:44px}
+.pill-ring{display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:0;background:transparent;border-radius:50%;margin-right:4px}
+.pill-sep{width:1px;height:28px;background:var(--line);margin:0 4px 0 0;flex:0 0 auto}
+
+/* 3 次の一手バー */
+.dock[data-l="3"]{border-radius:24px 24px 0 0;border-top:0;box-shadow:0 0 0 1px var(--line),0 -16px 40px -24px rgba(27,40,70,.45)}
+.dock[data-l="3"] .dock-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:76px;padding:12px 14px 12px 12px}
+.cta-text{display:grid;gap:5px;min-width:0;padding:4px 0;border:0;background:transparent;text-align:left}
+.cta-k{display:block;font-size:11px;font-weight:700;line-height:1;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta-n{display:block;font-family:var(--f-head);font-size:16px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta-n i{font-style:normal;color:var(--sub);font-weight:500;font-size:12px;margin-left:6px}
+.dock .btn{min-height:44px}
+[data-layout="2"] .lsw-row{justify-content:center}
+.round{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 auto;padding:0;border:1px solid var(--line-strong);background:transparent;border-radius:50%;color:var(--accent)}
+.round .ico{width:20px;height:20px;stroke-width:2.2}
+
+/* 4 フィルタードック */
+.dock[data-l="4"] .dock-in{display:grid;gap:10px;padding:12px 12px 12px}
+.dk-prog{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 4px}
+.dk-prog .bar{height:6px;background:var(--line)}
+.dk-prog p{font-family:var(--f-num);font-size:12px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dk-prog p span{color:var(--sub);font-weight:600;margin-left:6px}
+.dk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.dk-row .seg{display:flex;width:100%;background:var(--bg);border-color:var(--line)}
+.dk-row .seg button{flex:1 1 0;height:38px;padding:0 6px}
+.dk-row .round{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dk-row .round[aria-expanded="true"] .ico{transform:rotate(45deg)}
+.dk-row .round .ico{transition:transform .2s}
+
+/* 5 中央ボタン */
+.dock[data-l="5"] .dock-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:64px;padding:0 4px}
+.fab-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;padding:0 0 10px;border:0;background:transparent;color:var(--ink);font-size:10.5px;font-weight:700;line-height:1;white-space:nowrap}
+.fab{
+  position:absolute;left:50%;top:-22px;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 0 0 5px var(--bar-solid, var(--bg)),0 14px 26px -10px rgba(45,89,207,.7);
+}
+.fab .ico{width:26px;height:26px;stroke-width:2.2}
+.nv-pct{display:flex;align-items:center;justify-content:center;width:52px;height:30px;font-family:var(--f-num);font-size:15px;font-weight:700;line-height:1;color:var(--accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nv-pct small{font-size:10px;margin-left:1px}
+.dock[data-l="5"]{margin-top:16px}
+
+/* 配置ごとにページ側を引く（重複させない） */
+[data-layout="3"] #next,[data-layout="5"] #next{display:none}
+[data-layout="4"] .toolbar{display:none}
+
+/* 次の一手シート（3・5案） */
+.sheet-back{position:fixed;inset:0;z-index:39;background:rgba(27,40,70,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;width:min(var(--max),100%);margin-inline:auto;
+  max-height:86vh;overflow:auto;overscroll-behavior:contain;
+  background:var(--bar-solid, var(--bg));border-radius:28px 28px 0 0;
+  padding:10px 24px calc(24px + env(safe-area-inset-bottom));
+  box-shadow:0 -24px 60px -30px rgba(27,40,70,.5);
+  transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility .3s;
+}
+.sheet.open{transform:none;visibility:visible}
+.sheet-back.open{opacity:1;visibility:visible}
+.sheet-grip{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:4px}
+.sheet-grip::before{content:"";width:40px;height:5px;border-radius:999px;background:var(--line);position:absolute;left:50%;top:10px;transform:translateX(-50%)}
+.sheet .next{padding:0;border:0;box-shadow:none;background:none}
+.sheet .next-btns .btn{flex:1 1 0}
 </style>
 </head>
 <body>
@@ -314,14 +442,14 @@ footer p + p{margin-top:6px}
   <div class="wrap">
     <div class="top-in">
       <div class="brand"><i></i>Password Cockpit</div>
-      <nav class="tabs" role="tablist" aria-label="デザイン案の切り替え" id="tabs"></nav>
+      <nav class="tabs" role="tablist" aria-label="色とフォントの案（旧A〜D）" id="tabs"></nav>
     </div>
     <p class="theme-note" id="themeNote"></p>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero" aria-label="進捗">
+  <section class="hero" id="top" aria-label="進捗">
     <div class="intro">
       <p class="eyebrow">Security / 2026.12</p>
       <h1><span>パスワード対策</span><span>コックピット</span></h1>
@@ -388,9 +516,20 @@ footer p + p{margin-top:6px}
 
   <footer>
     <p>このページはパスワードそのものを入力・保存しません。保存しているのはチェックの状態だけで、この端末のブラウザ（localStorage）の中に残ります。</p>
-    <p>デザイン5案はどれも同じチェック状態を共有しています。案を切り替えても進捗は変わりません。</p>
+    <p>配置5案・色の5案はどれも同じチェック状態を共有しています。切り替えても進捗は変わりません。案の選択は保存せず、開き直すと「E ひと呼吸＋配置1」に戻ります。</p>
   </footer>
 </main>
+
+<div class="bottom" id="bottom">
+  <div class="lsw-row"><div class="lsw" role="group" aria-label="下メニューの配置案" id="lsw"></div></div>
+  <nav class="dock" id="dock" aria-label="ページ内メニュー"></nav>
+</div>
+
+<div class="sheet-back" id="sheetBack" data-act="sheet-close"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="次の一手" tabindex="-1">
+  <div class="sheet-grip"><span></span><button type="button" class="icon-btn" data-act="sheet-close" aria-label="閉じる">×</button></div>
+  <div id="sheetBody"></div>
+</section>
 
 <script>
 (function(){
@@ -406,6 +545,18 @@ footer p + p{margin-top:6px}
     {id:"d", name:"スイス", note:"D スイス — 白・黒・赤の3色と巨大な番号。表を淡々と事務処理する。"},
     {id:"e", name:"ひと呼吸", note:"E ひと呼吸 — 淡い青と大きな角丸。次の一手を最上段に置き、1件ずつ落ち着いて進める。"}
   ];
+
+  /* 下固定メニューの配置5案（E案の色・フォントのまま、置き場所だけを変える） */
+  var LAYOUTS = [
+    {id:1, name:"標準タブ",       note:"画面下に5つの入口。どこまで読み進めても、次の一手・一覧・未完了・手順・追加へ1タップで戻れる。"},
+    {id:2, name:"浮遊ピル",       note:"下に浮かぶ小さなピル。画面を広く使い、進捗リングと3つの入口だけを親指の下に置く。"},
+    {id:3, name:"次の一手バー",   note:"次にやる1件を常に画面の下に。「開く」→戻って「✓」を、親指だけで繰り返す。進捗はリングで。"},
+    {id:4, name:"フィルタードック", note:"絞り込みと追加を下に下ろし、上端の細いバーで進捗を見せる。一覧を整理しながら進める形。"},
+    {id:5, name:"中央ボタン",     note:"真ん中の丸ボタンで次の一手がシートで開く。左右に一覧・未完了・手順・進捗。"}
+  ];
+
+  /* 表示中の案。保存しない（開き直すと必ず E＋配置1。ハッシュ指定だけ優先） */
+  var VIEW = {theme:"e", layout:1};
 
   var GROUPS = [
     {id:"top",  no:"01", label:"最優先",       desc:"漏洩や不審なログイン通知が確認済み。ここから始めます。"},
@@ -525,17 +676,129 @@ footer p + p{margin-top:6px}
   var $ = function(id){ return document.getElementById(id); };
 
   function renderTabs(){
-    $("tabs").innerHTML = THEMES.map(function(t){
-      var on = t.id === S.theme;
-      return '<button type="button" class="tab" role="tab" data-theme-id="' + t.id + '" aria-selected="' + on + '">' +
-             '<b>' + t.id.toUpperCase() + '</b>' + esc(t.name) + '</button>';
+    $("tabs").innerHTML = '<span class="tabs-label" aria-hidden="true">色</span>' + THEMES.map(function(t){
+      var on = t.id === VIEW.theme;
+      return '<button type="button" class="tab" role="tab" data-theme-id="' + t.id + '" aria-selected="' + on + '" aria-label="' + t.id.toUpperCase() + ' ' + esc(t.name) + '" title="' + t.id.toUpperCase() + ' ' + esc(t.name) + '">' + t.id.toUpperCase() + '</button>';
     }).join("");
-    var cur = THEMES.filter(function(t){ return t.id === S.theme; })[0];
-    $("themeNote").textContent = cur.note;
-    document.documentElement.setAttribute("data-theme", S.theme);
+    var cur = THEMES.filter(function(t){ return t.id === VIEW.theme; })[0];
+    var lay = LAYOUTS[VIEW.layout - 1];
+    $("themeNote").innerHTML = '<b>配置' + lay.id + '「' + esc(lay.name) + '」</b> ' + esc(lay.note) +
+      (VIEW.theme !== "e" ? '<br>' + esc(cur.note) : '');
+    document.documentElement.setAttribute("data-theme", VIEW.theme);
+    document.documentElement.setAttribute("data-layout", String(VIEW.layout));
     var tc = document.querySelector('meta[name="theme-color"]');
-    if(tc) tc.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#f7f6f2");
+    if(tc) tc.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#edf1f6");
   }
+
+  /* ---------- 下固定メニュー ---------- */
+  var ICON = {
+    next:  '<circle cx="12" cy="12" r="9"/><path d="M10.5 8.5 14 12l-3.5 3.5"/>',
+    list:  '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle class="f" cx="4.6" cy="6.5" r="1.3"/><circle class="f" cx="4.6" cy="12" r="1.3"/><circle class="f" cx="4.6" cy="17.5" r="1.3"/>',
+    todo:  '<rect x="4" y="4" width="16" height="16" rx="8"/>',
+    guide: '<path d="M6 3.8h8.5L18 7.3v12.9H6z"/><path d="M9.2 11.5h5.6M9.2 15.5h3.8"/>',
+    add:   '<path d="M12 5.5v13M5.5 12h13"/>',
+    check: '<path d="M5.5 12.5 10 17l8.5-9.5"/>',
+    arrow: '<path d="M5 12h13M13 6.5 18.5 12 13 17.5"/>'
+  };
+  function ico(n){ return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>'; }
+
+  function progress(){
+    var acts = activeItems(), total = acts.length * 2, done = 0, doneAcc = 0;
+    acts.forEach(function(it){ var c = getChk(it); done += (c.pw?1:0) + (c.mfa?1:0); if(c.pw && c.mfa) doneAcc++; });
+    return {acts:acts.length, doneAcc:doneAcc, done:done, total:total, pct: total ? Math.round(done / total * 100) : 0};
+  }
+  function ringHtml(pct, size){
+    var C = 2 * Math.PI * 20;
+    return '<span class="ring" style="--rs:' + (size || 48) + 'px" role="img" aria-label="全体の進捗 ' + pct + '%">' +
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="r-bg" cx="24" cy="24" r="20"/>' +
+      '<circle class="r-fg" cx="24" cy="24" r="20" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(2) + '"/></svg>' +
+      '<b>' + pct + '<small>%</small></b></span>';
+  }
+  function nv(nav, icon, label, extra){
+    return '<button type="button" class="nv" data-nav="' + nav + '" data-sec="' + nav + '">' +
+      '<span class="nv-ic">' + icon + (extra || '') + '</span>' + label + '</button>';
+  }
+
+  function renderDock(){
+    var L = VIEW.layout, P = progress(), n = nextAction();
+    var left = P.acts - P.doneAcc;
+    var badge = left ? '<span class="nv-n">' + left + '</span>' : '';
+    var d = $("dock"), html = "";
+    d.setAttribute("data-l", String(L));
+    d.className = "dock" + (L === 2 ? "" : " full");
+
+    if(L === 1){
+      html = nv("next", ico("next"), "次の一手") + nv("list", ico("list"), "一覧") +
+             nv("todo", ico("todo"), "未完了", badge) + nv("guide", ico("guide"), "手順") + nv("add", ico("add"), "追加");
+    }else if(L === 2){
+      html = '<button type="button" class="pill-ring" data-nav="top" aria-label="進捗を見る">' + ringHtml(P.pct, 46) + '</button>' +
+             '<span class="pill-sep" aria-hidden="true"></span>' +
+             nv("next", ico("next"), "次の一手") + nv("todo", ico("todo"), "未完了", badge) + nv("guide", ico("guide"), "手順");
+    }else if(L === 3){
+      var url = n ? safeUrl(n.it.url) : "";
+      html = '<button type="button" class="pill-ring" data-nav="top" aria-label="進捗を見る" style="width:48px;height:48px;margin:0">' + ringHtml(P.pct, 48) + '</button>' +
+        (n
+          ? '<button type="button" class="cta-text" data-nav="sheet" aria-label="次の一手の詳細を開く"><span class="cta-k">次の一手 · ' + STEP[n.k].label + '</span><span class="cta-n">' + esc(n.it.name) + '</span></button>' +
+            (url ? '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">開く ↗</a>' : '<span></span>') +
+            '<button type="button" class="round" data-act="next-done" data-id="' + esc(n.it.id) + '" data-k="' + n.k + '" aria-label="' + esc(n.it.name) + 'の' + STEP[n.k].label + 'を' + STEP[n.k].done + '">' + ico("check") + '</button>'
+          : '<button type="button" class="cta-text" data-nav="sheet" style="grid-column:span 3"><span class="cta-k">次の一手</span><span class="cta-n">いま動けるものは完了</span></button>');
+    }else if(L === 4){
+      var nDone = P.doneAcc;
+      var seg = [["all","全部",P.acts],["todo","未完了",P.acts - nDone],["done","完了",nDone]].map(function(f){
+        return '<button type="button" data-filter="' + f[0] + '" data-scroll="1" aria-pressed="' + (S.filter === f[0]) + '">' + f[1] + '<span>' + f[2] + '</span></button>';
+      }).join("");
+      var open = $("addForm").classList.contains("open");
+      html = '<div class="dk-prog"><div class="bar" role="progressbar" aria-label="全体の進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + P.pct + '"><i style="width:' + P.pct + '%"></i></div>' +
+               '<p>' + P.pct + '%<span>' + P.doneAcc + '/' + P.acts + '件</span></p></div>' +
+             '<div class="dk-row"><div class="seg" role="group" aria-label="表示の絞り込み">' + seg + '</div>' +
+               '<button type="button" class="round" data-nav="add" aria-expanded="' + open + '" aria-label="アカウントを追加">' + ico("add") + '</button></div>';
+    }else{
+      html = nv("list", ico("list"), "一覧") + nv("todo", ico("todo"), "未完了", badge) +
+             '<button type="button" class="fab-slot" data-nav="sheet"><span class="fab" aria-hidden="true">' + ico("arrow") + '</span>次の一手</button>' +
+             nv("guide", ico("guide"), "手順") +
+             '<button type="button" class="nv" data-nav="top" data-sec="next"><span class="nv-pct">' + P.pct + '<small>%</small></span>進捗</button>';
+    }
+    d.innerHTML = '<div class="dock-in">' + html + '</div>';
+
+    $("lsw").innerHTML = '<span class="lsw-label">配置</span>' + LAYOUTS.map(function(l){
+      return '<button type="button" data-layout-id="' + l.id + '" aria-pressed="' + (l.id === L) + '" aria-label="配置' + l.id + ' ' + esc(l.name) + '" title="' + esc(l.name) + '">' + l.id + '</button>';
+    }).join("");
+    spy(); fitBottom();
+  }
+
+  /* 下固定エリアの高さぶん、本文の下に余白を足す（最後の行が隠れない） */
+  function fitBottom(){
+    document.body.style.paddingBottom = ($("bottom").offsetHeight + 16) + "px";
+  }
+
+  /* いま見ている場所をメニューに反映 */
+  function spy(){
+    var y = window.innerHeight * 0.4, sec = "next";
+    if($("accounts").getBoundingClientRect().top < y) sec = S.filter === "todo" ? "todo" : "list";
+    if($("guide").getBoundingClientRect().top < y) sec = "guide";
+    Array.prototype.forEach.call(document.querySelectorAll("#dock [data-sec]"), function(b){
+      b.setAttribute("aria-current", String(b.getAttribute("data-sec") === sec));
+    });
+  }
+
+  function go(id){
+    var el = $(id); if(!el) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  }
+
+  var lastFocus = null;
+  function openSheet(){
+    lastFocus = document.activeElement;
+    $("sheetBody").innerHTML = '<div class="next">' + nextHtml() + '</div>';
+    $("sheet").classList.add("open"); $("sheetBack").classList.add("open");
+    $("sheet").focus();
+  }
+  function closeSheet(){
+    $("sheet").classList.remove("open"); $("sheetBack").classList.remove("open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function sheetOpen(){ return $("sheet").classList.contains("open"); }
 
   function renderHero(){
     var acts = activeItems();
@@ -549,6 +812,13 @@ footer p + p{margin-top:6px}
     $("stLeft").textContent = acts.length - doneAcc;
     $("stChk").innerHTML = done + "<small>/" + total + "</small>";
 
+    var html = nextHtml();
+    $("next").innerHTML = html;
+    if(sheetOpen()) $("sheetBody").innerHTML = '<div class="next">' + html + '</div>';
+  }
+
+  function nextHtml(){
+    var acts = activeItems();
     var waiting = acts.filter(function(it){ return isWaiting(it) && !isDone(it); });
     var waitHtml = waiting.length ? '<p class="next-wait">後回し中：' + waiting.map(function(it){
       return esc(it.name) + "（" + esc(waitLabel(it)) + "）";
@@ -556,14 +826,12 @@ footer p + p{margin-top:6px}
 
     var n = nextAction();
     if(!n){
-      $("next").innerHTML = '<p class="eyebrow">次の一手</p>' +
+      return '<p class="eyebrow">次の一手</p>' +
         '<h2 class="next-name">' + (waiting.length ? "いま動けるものは完了" : "全部完了") + '</h2>' +
         '<p class="next-how">' + (waiting.length ? "残りは再開待ちのものだけです。再開したらチェックを入れてください。" : "28件の重要アカウントが固まりました。おつかれさまでした。") + '</p>' + waitHtml;
-      return;
     }
     var it = n.it, url = safeUrl(it.url);
-    $("next").innerHTML =
-      '<p class="eyebrow">次の一手 — ' + esc(groupLabel(it.g)) + '</p>' +
+    return '<p class="eyebrow">次の一手 — ' + esc(groupLabel(it.g)) + '</p>' +
       '<h2 class="next-name">' + esc(it.name) + '</h2>' +
       '<p class="next-step">→ ' + STEP[n.k].label + '</p>' +
       '<p class="next-how">' + STEP[n.k].how + (it.note ? "<br>" + esc(it.note) : "") + '</p>' +
@@ -643,27 +911,57 @@ footer p + p{margin-top:6px}
       }).join("") + '</div></section>';
   }
 
-  function renderAll(){ renderTabs(); renderHero(); renderList(); renderTrash(); }
+  function renderAll(){ renderTabs(); renderHero(); renderList(); renderTrash(); renderDock(); }
+
+  function setHash(){
+    if(history.replaceState) history.replaceState(null, "", "#" + VIEW.theme + VIEW.layout);
+  }
 
   /* ---------- 操作 ---------- */
   document.addEventListener("click", function(e){
-    var t = e.target.closest("[data-theme-id],[data-filter],[data-act]");
+    var t = e.target.closest("[data-theme-id],[data-layout-id],[data-nav],[data-filter],[data-act]");
     if(!t) return;
     if(t.hasAttribute("data-theme-id")){
-      S.theme = t.getAttribute("data-theme-id"); save();
-      if(history.replaceState) history.replaceState(null, "", "#" + S.theme);
-      renderAll(); return;
+      VIEW.theme = t.getAttribute("data-theme-id"); setHash(); renderAll(); return;
+    }
+    if(t.hasAttribute("data-layout-id")){
+      VIEW.layout = Number(t.getAttribute("data-layout-id")) || 1;
+      if(sheetOpen()) closeSheet();
+      setHash(); renderAll(); return;
+    }
+    if(t.hasAttribute("data-nav")){
+      var nav = t.getAttribute("data-nav");
+      if(nav === "sheet"){ openSheet(); return; }
+      if(nav === "next" || nav === "top"){ go("top"); return; }
+      if(nav === "guide"){ go("guide"); return; }
+      if(nav === "list" || nav === "todo"){
+        var f = nav === "todo" ? "todo" : "all";
+        if(S.filter !== f){ S.filter = f; save(); renderList(); renderDock(); }
+        go("accounts"); return;
+      }
+      if(nav === "add"){
+        var form = $("addForm"), willOpen = !form.classList.contains("open");
+        form.classList.toggle("open", willOpen);
+        $("addToggle").setAttribute("aria-expanded", String(willOpen));
+        renderDock();
+        if(willOpen){ go("accounts"); setTimeout(function(){ form.elements.name.focus({preventScroll:true}); }, 350); }
+        return;
+      }
+      return;
     }
     if(t.hasAttribute("data-filter")){
-      S.filter = t.getAttribute("data-filter"); save(); renderList(); return;
+      S.filter = t.getAttribute("data-filter"); save(); renderList(); renderDock();
+      if(t.hasAttribute("data-scroll")) go("accounts");
+      return;
     }
     var act = t.getAttribute("data-act"), id = t.getAttribute("data-id");
+    if(act === "sheet-close"){ closeSheet(); return; }
     if(act === "toggle"){
       setChk(id, t.getAttribute("data-k"), t.getAttribute("aria-pressed") !== "true");
-      renderHero(); renderList();
+      renderHero(); renderList(); renderDock();
     }else if(act === "next-done"){
       setChk(id, t.getAttribute("data-k"), true);
-      renderHero(); renderList();
+      renderHero(); renderList(); renderDock();
     }else if(act === "remove"){
       if(S.removed.indexOf(id) === -1) S.removed.push(id);
       save(); renderAll();
@@ -689,8 +987,19 @@ footer p + p{margin-top:6px}
     var f = $("addForm"), open = !f.classList.contains("open");
     f.classList.toggle("open", open);
     this.setAttribute("aria-expanded", String(open));
+    renderDock();
     if(open) f.elements.name.focus();
   });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && sheetOpen()) closeSheet();
+  });
+  var spyTick = false;
+  window.addEventListener("scroll", function(){
+    if(spyTick) return; spyTick = true;
+    requestAnimationFrame(function(){ spyTick = false; spy(); });
+  }, {passive:true});
+  window.addEventListener("resize", fitBottom);
 
   $("addForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -703,9 +1012,13 @@ footer p + p{margin-top:6px}
     save(); f.reset(); f.elements.g.value = g; renderAll();
   });
 
-  /* ハッシュ（#a〜#e）で案を直接開ける */
-  var h = (location.hash || "").replace("#", "");
-  if(THEMES.some(function(t){ return t.id === h; })){ S.theme = h; save(); }
+  /* 表示の優先順: ハッシュ指定 → E＋配置1。保存された S.theme は表示に使わない（形式は変えずに残す）
+     受け付ける形: #e / #e3 / #3 / #b2 / #c-4 など */
+  var h = /^#?([a-e])?-?([1-5])?$/i.exec((location.hash || "").toLowerCase());
+  if(h){
+    if(h[1]) VIEW.theme = h[1];
+    if(h[2]) VIEW.layout = Number(h[2]);
+  }
 
   /* 109シネマズの再開時刻をまたいだら表示を更新 */
   var was109 = Date.now() < WAIT109;
